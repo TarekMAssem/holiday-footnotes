@@ -1,0 +1,23 @@
+# Holiday Footnotes — publishing log
+
+Rule: one genuinely useful, source-grounded piece per day, free only, within existing approvals.
+Site: https://holiday-footnotes.pages.dev/ · Repo: github.com/TarekMAssem/holiday-footnotes (Cloudflare Pages auto-deploy from main)
+Style since 3 Dec: "notebook" pages — one sharp checkable hook from official pages, honest-sourcing section, check date, no prices, no claimed visits.
+
+## Entries
+
+- 2026-11-23 — Launch edition of the site; first Pinterest pin; Cloudflare analytics on; Search Console verified, sitemap submitted.
+- 2026-11-24 — Second Pinterest pin (solo-travel budget, links to the calculator). Quora answer posted, promo link removed after review of Quora's promotion rules.
+- 2026-11-28 — /room-location-break-even published (room-location break-even tool).
+- 2026-11-29 — /seville-notebook published (Seville in three stops).
+- 2026-11-30 — /city-pass-break-even published (city pass test).
+- 2026-12-01 — /usable-hours-test published (usable hours test).
+- 2026-12-02 — /transfer-test published (airport transfer test).
+- 2026-12-03 — /belem-monday-rule published (Lisbon Belém closes Mondays; sources: mosteirojeronimos.torrebelem.gov.pt, museusemonumentos.pt, visitlisboa.com). Pin: /pin/250723904253602391/.
+- 2026-12-03 — /paris-museum-closing-days published (Louvre closed Tuesday; Orsay and Rodin closed Monday; sources: louvre.fr, ticket.louvre.fr, musee-orsay.fr, musee-rodin.fr). Pin: /pin/250723904253608877/.
+- 2026-12-04 — /prague-airport-city-ticket published. Hook: the airport trolleybus 59 / buses 100 and 191 run on the standard city fare and the 24- and 72-hour tickets cover them; the Airport Express has a special tariff; bus 119 was replaced by trolleybus 59 in March 2024; validate on boarding, metro in the vestibule, and a 24-hour ticket runs from validation. Sources: dpp.cz airport journey page, welcome-to-prague, night-time operation, fares-in-prague, cashless-payment-of-fare, and the DPP press release on line 59 replacing 119. Sitemap and homepage card 11 updated.
+
+## Standing rules applied
+- No payment of any kind. No paid ads, no paid tools, no custom domain.
+- No spam, no fake traffic, no mass DMs. No forum answers with promo links; standalone answers only, on the existing Quora account. No new Reddit account.
+- Metrics are owned by a separate agent; this log records publishing actions only.
