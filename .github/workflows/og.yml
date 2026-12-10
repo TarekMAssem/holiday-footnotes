@@ -1,0 +1,36 @@
+name: Generate social preview images
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/og.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  og:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Pillow and fonts
+        run: |
+          python -m pip install --quiet pillow
+          test -f /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf || (sudo apt-get update -qq && sudo apt-get install -y fonts-dejavu-core)
+      - name: Render the 1200x630 images
+        run: python make-og.py
+      - name: Commit them to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add og
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "Add the 1200x630 social preview images"
+            git push
+          fi
