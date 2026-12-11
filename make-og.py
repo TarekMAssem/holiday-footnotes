@@ -29,6 +29,7 @@ pages={
  "city-break-cost-calculator":("Budget","City break cost calculator: the whole trip on one page"),
  "city-break-spending-money":("Budget","How much spending money a city break needs"),
  "seville-notebook":("Seville","Seville notebook: the details that change a short break"),
+ "city-tax-paris-and-amsterdam":("Budget","City tax: Paris and Amsterdam charge it differently"),
 }
 for slug,(kicker,headline) in pages.items():
     img=Image.new("RGB",(W,H),CREAM); d=ImageDraw.Draw(img)
