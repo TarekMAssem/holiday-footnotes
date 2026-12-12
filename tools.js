@@ -234,3 +234,52 @@ root.querySelector('#rl-copy-comparison').addEventListener('click', async () => 
 });
 
 })();
+
+/* The city tax test */
+(function(){
+const root = document.getElementById('ct');
+if(!root) return;
+const form = root.querySelector('#ct-form');
+const el = id => root.querySelector('#' + id);
+const eur = n => '€' + n.toFixed(2);
+function update(){
+  const v = k => form.elements[k].value;
+  const nights = Number(v('nights')), people = Number(v('people')), room = Number(v('room'));
+  const flat = Number(v('flat')), pct = Number(v('percent'));
+  const model = form.elements.model.value;
+  const nums = [nights, people, room, flat, pct];
+  const safe = nums.every(n => Number.isFinite(n) && n >= 0)
+    && Number.isInteger(nights) && nights >= 1 && nights <= 60
+    && Number.isInteger(people) && people >= 1 && people <= 20
+    && pct <= 100;
+  root.querySelector('.we-total').hidden = !safe;
+  el('ct-error').hidden = safe;
+  root.querySelector('.hf-breakdown').hidden = !safe;
+  if(!safe) return;
+  const flatTotal = flat * people * nights;
+  const pctTotal = room * nights * (pct / 100);
+  const active = model === 'flat' ? flatTotal : pctTotal;
+  const roomSpend = room * nights;
+  el('ct-total').textContent = eur(active);
+  const diff = Math.abs(flatTotal - pctTotal);
+  el('ct-verdict').textContent = diff < 0.005
+    ? 'Both models come to the same figure with these numbers.'
+    : 'Under the ' + (model === 'flat' ? 'per-person' : 'percentage') + ' model the stay costs ' + eur(active)
+      + ', which is ' + eur(diff) + (active > (model === 'flat' ? pctTotal : flatTotal) ? ' more' : ' less')
+      + ' than the other model with the same numbers.';
+  el('ct-flat-total').textContent = eur(flatTotal) + ' (' + people + ' people, ' + nights + ' nights)';
+  el('ct-pct-total').textContent = eur(pctTotal) + ' (' + pct + '% of ' + eur(roomSpend) + ' of room)';
+  el('ct-extra-night').textContent = model === 'flat'
+    ? eur(flat * people) + ' under this model; ' + eur(room * (pct / 100)) + ' under the other'
+    : eur(room * (pct / 100)) + ' under this model; ' + eur(flat * people) + ' under the other';
+  el('ct-extra-person').textContent = model === 'flat'
+    ? eur(flat * nights) + ' under this model; nothing under the other'
+    : 'Nothing under this model; ' + eur(flat * nights) + ' under the other';
+  el('ct-share').textContent = roomSpend > 0 ? (active / roomSpend * 100).toFixed(1) + '%' : 'Not applicable with a zero room price';
+}
+form.addEventListener('submit', e => e.preventDefault());
+form.addEventListener('input', update);
+form.addEventListener('change', update);
+form.addEventListener('reset', () => setTimeout(update, 0));
+update();
+})();
