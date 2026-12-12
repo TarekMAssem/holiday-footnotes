@@ -24,6 +24,32 @@
 
 <section class="group"><p class="eyebrow">Be honest with the inputs</p><h2 id="uh-limits">What this comparison misses</h2><div class="solo-grid"><article><p class="eyebrow">01 / The delay</p><h3>Plans are not timetables</h3><p>A late flight or a missed connection moves the whole window. Treat the estimate as the good case and keep one flexible item you can drop without losing the trip.</p></article><article><p class="eyebrow">02 / The queue</p><h3>Arrival is not the door</h3><p>Security, passport control, baggage and the walk to the platform all sit between landing and the transfer you counted. Add a realistic buffer rather than the optimistic one.</p></article><article><p class="eyebrow">03 / The tired hours</p><h3>Awake is not the same as useful</h3><p>The hours after an early flight are worth less than the hours after a slow breakfast. If you know you will need a nap, put it in the sleep figure or accept that the first day is shorter than the maths says.</p></article><article><p class="eyebrow">04 / The last day</p><h3>Luggage decides the morning</h3><p>Checkout is usually hours before your departure, and a bag changes what you can do. Ask about left luggage or a late checkout before you plan a final museum.</p></article></div></section>
 
+<section class="group"><p class="eyebrow">Tool / City tax</p><h2 id="ct-tool">Flat per person, or a share of the price?</h2>
+<p>Cities do not agree on how to charge city tax. Some fix an amount per person per night and vary it by the room's category; others take a percentage of what you pay for the room. The two models give different totals for the same trip, and they move in different directions when you add a night, add a person or upgrade the room. Run both against your own numbers.</p>
+<form id="ct-form">
+<div class="we-budget">
+<label for="ct-nights">Nights<input type="number" inputmode="numeric" id="ct-nights" name="nights" value="3" min="1" max="60" step="1" required></label>
+<label for="ct-people">People paying<input type="number" inputmode="numeric" id="ct-people" name="people" value="2" min="1" max="20" step="1" required></label>
+<label for="ct-room">Room price per night, whole room (&#8364;)<input type="number" inputmode="decimal" id="ct-room" name="room" value="90" min="0" step="any" required></label>
+<label for="ct-model">How your city charges it<select id="ct-model" name="model"><option value="flat">A flat amount per person, per night</option><option value="percent">A percentage of the room price</option></select></label>
+<label for="ct-flat">Flat amount per person, per night (&#8364;)<input type="number" inputmode="decimal" id="ct-flat" name="flat" value="2.50" min="0" step="any"></label>
+<label for="ct-percent">Percentage of the overnight price (%)<input type="number" inputmode="decimal" id="ct-percent" name="percent" value="7" min="0" max="100" step="any"></label>
+</div>
+<div class="we-total" aria-live="polite"><span>City tax for the whole stay</span><strong id="ct-total">&#8364;15.00</strong><p id="ct-verdict">The two models are close with these numbers.</p></div>
+<section class="hf-breakdown" aria-labelledby="ct-bd-title"><h3 id="ct-bd-title">Where the money goes</h3><dl id="ct-bd">
+<div><dt>Under the per-person model</dt><dd id="ct-flat-total"></dd></div>
+<div><dt>Under the percentage model</dt><dd id="ct-pct-total"></dd></div>
+<div><dt>One more night adds</dt><dd id="ct-extra-night"></dd></div>
+<div><dt>One more person adds</dt><dd id="ct-extra-person"></dd></div>
+<div><dt>Share of what you pay for the room</dt><dd id="ct-share"></dd></div>
+</dl></section>
+<p id="ct-error" role="alert" hidden>Use numbers of zero or more. Nights must be a whole number from 1 to 60 and people from 1 to 20. Do not leave fields blank.</p>
+<small>Formula: flat = amount per person per night &#215; people &#215; nights. Percentage = room price per night &#215; nights &#215; rate. No currency conversion, no rounding rule, no exemptions, and no city's real rate is quoted here.</small>
+<button type="reset">Reset example</button>
+</form>
+<p>How two cities actually word their rules: <a href="/city-tax-paris-and-amsterdam">Paris and Amsterdam charge city tax differently</a>.</p>
+</section>
+
 <section class="group"><p class="eyebrow">Method and corrections</p><h2 id="uh-method">How the tool is built</h2><p>The window starts at the later of two times: arrival plus the transfer, or the check-in time. It ends at departure minus the transfer back and the buffer you want at the departure point. The difference is hours on the ground. Sleep hours multiplied by nights are subtracted from that, and the remainder is divided by nights plus one to give an awake figure per day.</p><p>The start of your usable time is reported separately, because that is where the loss is usually invisible: an afternoon check-in can remove a whole morning of usable time from a two-night break. Nothing here is a timetable, a fare or an availability claim, and no booking is made.</p><p>This is an original planning tool, published 1 December 2026. Corrections will be dated here.</p><p><a href="/">Back to Holiday Footnotes</a> · <a href="/#budget">The whole-trip budget calculator</a> · <a href="/city-break-cost-calculator#rl">The cheaper room test</a> · <a href="/city-break-cost-calculator#cp">The city pass test</a></p></section>
 
 <section class="group" id="tr"><p class="eyebrow">Tool / Transfers</p><h2>The airport transfer test</h2><p class="intro">A per-person fare against a per-car fare, with both directions counted and the minutes priced.</p></section>
