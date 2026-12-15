@@ -45,7 +45,9 @@ function updateHours() {
   if (lostEl) {
     lostEl.textContent = lost > 0
       ? `${fh(lost)} (${((lost / (awake + lost)) * 100).toFixed(0)}% of the awake time you would have had)`
-      : 'None: no delay entered';
+      : (n.delay > 0
+        ? 'No usable time lost: the delay is absorbed by the wait before check-in'
+        : 'None: no delay entered');
   }
   document.getElementById('uh-verdict').textContent = lost > 0
     ? `That is about ${(awake / days).toFixed(1)} awake hours a day across ${days} days, after sleep, the journeys in and out, and ${fh(lost)} lost to the delay.`
