@@ -5,7 +5,7 @@ const root = document.getElementById('uh');
 if(!root) return;
 
 const hForm = document.getElementById('uh-hours-form');
-const hNums = ['nights', 'inTransfer', 'outTransfer', 'buffer', 'sleep'];
+const hNums = ['nights', 'inTransfer', 'outTransfer', 'buffer', 'sleep', 'delay'];
 const hTimes = ['arrive', 'checkin', 'depart'];
 const toMin = t => { const m = /^(\d{1,2}):(\d{2})$/.exec(t); return m ? Number(m[1]) * 60 + Number(m[2]) : NaN; };
 const fmtTime = m => { const x = ((Math.round(m) % 1440) + 1440) % 1440; return String(Math.floor(x / 60)).padStart(2, '0') + ':' + String(x % 60).padStart(2, '0'); };
@@ -17,15 +17,18 @@ function updateHours() {
   const numsOk = hNums.every(k => raw[k].trim() !== '' && Number.isFinite(n[k]) && n[k] >= 0)
     && Number.isInteger(n.nights) && n.nights >= 1 && n.nights <= 60 && n.sleep <= 24;
   const timesOk = hTimes.every(k => Number.isFinite(t[k]));
-  let safe = numsOk && timesOk, awake = 0, ground = 0, start = 0, sleepAll = 0, days = 0;
+  let safe = numsOk && timesOk, awake = 0, ground = 0, start = 0, sleepAll = 0, days = 0, lost = 0;
   if (safe) {
     days = n.nights + 1;
-    start = Math.max(t.arrive + n.inTransfer, t.checkin);
     const end = t.depart - n.outTransfer - n.buffer;
+    const start0 = Math.max(t.arrive + n.inTransfer, t.checkin);
+    start = Math.max(t.arrive + n.delay + n.inTransfer, t.checkin);
+    const ground0 = (end + n.nights * 1440 - start0) / 60;
     ground = (end + n.nights * 1440 - start) / 60;
     sleepAll = n.sleep * n.nights;
-    awake = ground - sleepAll;
-    safe = ground > 0 && awake > 0 && Number.isFinite(awake);
+    awake = Math.max(0, ground - sleepAll);
+    lost = Math.max(0, ground0 - ground);
+    safe = ground > 0 && Number.isFinite(awake);
   }
   document.getElementById('uh-awake').closest('.we-total').hidden = !safe;
   document.getElementById('uh-hours-error').hidden = safe;
@@ -38,7 +41,15 @@ function updateHours() {
   document.getElementById('uh-cost-perday').textContent = fh(awake / days);
   document.getElementById('uh-cost-day1').textContent = fmtTime(start);
   document.getElementById('uh-awake').textContent = awake.toFixed(1);
-  document.getElementById('uh-verdict').textContent = `That is about ${(awake / days).toFixed(1)} awake hours a day across ${days} days, after sleep and the journeys in and out.`;
+  const lostEl = document.getElementById('uh-cost-delay');
+  if (lostEl) {
+    lostEl.textContent = lost > 0
+      ? `${fh(lost)} (${((lost / (awake + lost)) * 100).toFixed(0)}% of the awake time you would have had)`
+      : 'None: no delay entered';
+  }
+  document.getElementById('uh-verdict').textContent = lost > 0
+    ? `That is about ${(awake / days).toFixed(1)} awake hours a day across ${days} days, after sleep, the journeys in and out, and ${fh(lost)} lost to the delay.`
+    : `That is about ${(awake / days).toFixed(1)} awake hours a day across ${days} days, after sleep and the journeys in and out.`;
 }
 hForm.addEventListener('input', updateHours);
 hForm.addEventListener('reset', () => setTimeout(updateHours, 0));
