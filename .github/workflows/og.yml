@@ -32,5 +32,6 @@ jobs:
             echo "nothing to commit"
           else
             git commit -m "Add the 1200x630 social preview images"
+            git pull --rebase --autostash origin main
             git push
           fi
