@@ -32,6 +32,7 @@ pages={
  "city-tax-paris-and-amsterdam":("Budget","City tax: Paris and Amsterdam charge it differently"),
  "no-cooling-off-hotel-bookings":("Before you book","The 14-day right to cancel does not cover hotel bookings"),
  "flight-delay-compensation":("Getting there","What EU rules give you when the flight lands three hours late"),
+ "train-delay-rights":("Getting there","EU rail rules start at 60 minutes, not three hours"),
 }
 for slug,(kicker,headline) in pages.items():
     img=Image.new("RGB",(W,H),CREAM); d=ImageDraw.Draw(img)
