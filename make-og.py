@@ -33,6 +33,7 @@ pages={
  "no-cooling-off-hotel-bookings":("Before you book","The 14-day right to cancel does not cover hotel bookings"),
  "flight-delay-compensation":("Getting there","What EU rules give you when the flight lands three hours late"),
  "train-delay-rights":("Getting there","EU rail rules start at 60 minutes, not three hours"),
+ "crossed-out-price-rules":("Before you book","A crossed-out price has a 30-day rule behind it"),
 }
 for slug,(kicker,headline) in pages.items():
     img=Image.new("RGB",(W,H),CREAM); d=ImageDraw.Draw(img)
