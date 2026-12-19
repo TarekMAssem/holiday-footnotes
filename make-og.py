@@ -35,6 +35,7 @@ pages={
  "train-delay-rights":("Getting there","EU rail rules start at 60 minutes, not three hours"),
  "crossed-out-price-rules":("Before you book","A crossed-out price has a 30-day rule behind it"),
  "what-a-hotel-rate-includes":("Before you book","The rate you are shown should be the whole price"),
+ "ehic-what-it-covers":("Before you book","The EHIC card covers less than you think"),
 }
 for slug,(kicker,headline) in pages.items():
     img=Image.new("RGB",(W,H),CREAM); d=ImageDraw.Draw(img)
