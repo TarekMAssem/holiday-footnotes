@@ -36,6 +36,7 @@ pages={
  "crossed-out-price-rules":("Before you book","A crossed-out price has a 30-day rule behind it"),
  "what-a-hotel-rate-includes":("Before you book","The rate you are shown should be the whole price"),
  "ehic-what-it-covers":("Before you book","The EHIC card covers less than you think"),
+ "package-travel-rules-2026":("Before you book","New package rules, and when they actually bind"),
 }
 for slug,(kicker,headline) in pages.items():
     img=Image.new("RGB",(W,H),CREAM); d=ImageDraw.Draw(img)
