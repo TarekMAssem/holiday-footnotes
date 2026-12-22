@@ -38,6 +38,7 @@ pages={
  "ehic-what-it-covers":("Before you book","The EHIC card covers less than you think"),
  "package-travel-rules-2026":("Before you book","New package rules, and when they actually bind"),
  "lost-luggage-compensation-limit":("Getting there","The baggage limit changed in 2024, the EU page did not"),
+ "ferry-delay-rights":("Getting there","A ferry is late at 90 minutes, not three hours"),
 }
 for slug,(kicker,headline) in pages.items():
     img=Image.new("RGB",(W,H),CREAM); d=ImageDraw.Draw(img)
